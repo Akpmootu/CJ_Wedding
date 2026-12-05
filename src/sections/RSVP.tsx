@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Check, X, Minus, Plus } from 'lucide-react'
 import { SectionHeader } from '../components/SectionHeader'
-import { submitRsvp, isRsvpConfigured } from '../lib/rsvp'
+import { submitRsvp } from '../lib/rsvp'
 
 export function RSVP() {
   const [name, setName] = useState('')
@@ -20,13 +20,6 @@ export function RSVP() {
     setErrorMsg('')
 
     try {
-      if (!isRsvpConfigured) {
-        await new Promise((r) => setTimeout(r, 800))
-        console.info('RSVP (demo):', { name, attending, guest_count: guestCount, message })
-        setStatus('success')
-        return
-      }
-
       await submitRsvp({
         name: name.trim(),
         attending,
@@ -34,13 +27,9 @@ export function RSVP() {
         message: message.trim(),
       })
       setStatus('success')
-    } catch (err) {
+    } catch {
       setStatus('error')
-      setErrorMsg(
-        err instanceof Error && err.message === 'RSVP_NOT_CONFIGURED'
-          ? 'กรุณาตั้งค่า Google Sheets Script URL ก่อนใช้งาน'
-          : 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง',
-      )
+      setErrorMsg('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง')
     }
   }
 
@@ -56,7 +45,7 @@ export function RSVP() {
             <Check size={28} className="text-terracotta" />
           </div>
           <h3 className="font-serif text-xl text-bronze mb-2">ขอบคุณสำหรับคำตอบ</h3>
-          <p className="text-taupe text-sm">เราได้รับแบบตอบกลับของท่านแล้ว</p>
+          <p className="text-taupe text-sm">นี่คือการ์ดตัวอย่าง คำตอบของท่านไม่ได้ถูกส่งหรือบันทึกไว้ที่ใด</p>
         </motion.div>
       </section>
     )
@@ -73,11 +62,9 @@ export function RSVP() {
       >
         <SectionHeader icon={Mail} title="RSVP" subtitle="แบบตอบกลับคำเชิญ" />
 
-        {!isRsvpConfigured && (
-          <p className="text-xs text-terracotta/80 bg-peach/20 rounded-lg px-3 py-2 mb-4 text-center">
-            โหมดสาธิต — ตั้งค่า Google Sheets Script URL เพื่อบันทึกข้อมูลจริง (ดูคำแนะนำในคำอธิบาย)
-          </p>
-        )}
+        <p className="text-xs text-charcoal bg-peach/20 rounded-lg px-3 py-2 mb-4 text-center">
+          การ์ดตัวอย่าง — แบบตอบกลับนี้ไม่ส่งหรือบันทึกข้อมูลไปที่ใด
+        </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>

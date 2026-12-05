@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { Phone } from 'lucide-react'
 import { WEDDING } from '../config/wedding'
 
 export function Contact() {
@@ -16,20 +15,11 @@ export function Contact() {
           Contact Us
         </h2>
         <div className="gold-divider" />
-        <p className="text-taupe text-sm mb-6">ติดต่อสอบถามข้อมูลเพิ่มเติม</p>
+        <p className="text-taupe text-sm mb-6">ติดต่อสอบถามข้อมูลเพิ่มเติมกับเจ้าภาพโดยตรง</p>
 
         <div className="space-y-4 mb-8">
           {[WEDDING.contact.bride, WEDDING.contact.groom].map((person) => (
-            <div key={person.name}>
-              <p className="text-charcoal text-sm font-medium">{person.name}</p>
-              <a
-                href={`tel:${person.phone.replace(/-/g, '')}`}
-                className="inline-flex items-center gap-2 text-terracotta text-sm mt-1 no-underline"
-              >
-                <Phone size={14} />
-                {person.phone}
-              </a>
-            </div>
+            <p key={person.name} className="text-charcoal text-sm font-medium">{person.name}</p>
           ))}
         </div>
 
