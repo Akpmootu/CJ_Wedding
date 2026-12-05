@@ -25,8 +25,9 @@ export const WEDDING = {
     { name: 'LAVENDER', nameTh: 'ลาเวนเดอร์', hex: '#F7A8F5' },
   ],
   contact: {
-    groom: { name: 'เจ้าบ่าว เจมส์', phone: '081-078-0437' },
-    bride: { name: 'เจ้าสาว เชอร์รี่', phone: '088-023-7424' },
+    // Phone numbers are not published on the public card (privacy).
+    groom: { name: 'เจ้าบ่าว เจมส์' },
+    bride: { name: 'เจ้าสาว เชอร์รี่' },
   },
   calendar: {
     title: 'งานแต่งงาน Cherry (Waranya) & Jame (Rattanapon)',
